@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Personal Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2em;
+            font-weight: 400;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .resume-section {
+            margin-bottom: 25px;
+        }
+
+        .resume-section h3 {
+            color: #34495e;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .job, .education, .publication {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s ease;
+        }
+
+        .job:hover, .education:hover, .publication:hover {
+            transform: translateX(5px);
+        }
+
+        .job-title, .degree, .publication-title {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        .company, .school, .journal {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .date {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            float: right;
+        }
+
+        .description, .publication-authors {
+            margin-top: 10px;
+            color: #555;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .download-resume {
+            display: inline-flex;
+            align-items: center;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .download-resume:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .publication-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .publication-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .social-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .date {
+                float: none;
+                display: block;
+                margin-top: 5px;
+            }
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .submit-btn {
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <div class="profile-img">YN</div>
+            <h1>Your Name</h1>
+            <p class="subtitle">Software Developer | Researcher | Problem Solver</p>
+            <div class="social-links">
+                <a href="mailto:your.email@example.com" class="social-link">📧 Email</a>
+                <a href="https://linkedin.com/in/yourprofile" class="social-link">💼 LinkedIn</a>
+                <a href="https://github.com/yourusername" class="social-link">💻 GitHub</a>
+                <a href="https://twitter.com/yourusername" class="social-link">🐦 Twitter</a>
+            </div>
+        </header>
+
+        <!-- About Section -->
+        <div class="section">
+            <h2>About Me</h2>
+            <p>Welcome to my personal website! I'm a passionate software developer and researcher with expertise in web development, machine learning, and data science. I love creating innovative solutions and contributing to open-source projects.</p>
+            <p>Replace this text with your own introduction, highlighting your background, interests, and what makes you unique in your field.</p>
+        </div>
+
+        <!-- Resume Section -->
+        <div class="section">
+            <h2>Resume</h2>
+            <a href="#" class="download-resume">📄 Download PDF Resume</a>
+            
+            <div class="resume-section">
+                <h3>Experience</h3>
+                <div class="job">
+                    <div class="date">2022 - Present</div>
+                    <div class="job-title">Senior Software Engineer</div>
+                    <div class="company">Tech Company Inc.</div>
+                    <div class="description">
+                        Led development of scalable web applications using React, Node.js, and AWS. Mentored junior developers and implemented CI/CD pipelines that reduced deployment time by 60%.
+                    </div>
+                </div>
+                
+                <div class="job">
+                    <div class="date">2020 - 2022</div>
+                    <div class="job-title">Full Stack Developer</div>
+                    <div class="company">StartupXYZ</div>
+                    <div class="description">
+                        Built responsive web applications and RESTful APIs. Collaborated with cross-functional teams to deliver features that increased user engagement by 40%.
+                    </div>
+                </div>
+            </div>
+
+            <div class="resume-section">
+                <h3>Education</h3>
+                <div class="education">
+                    <div class="date">2016 - 2020</div>
+                    <div class="degree">Bachelor of Science in Computer Science</div>
+                    <div class="school">University of Technology</div>
+                    <div class="description">
+                        Graduated Magna Cum Laude. Relevant coursework: Data Structures, Algorithms, Database Systems, Web Development, Machine Learning.
+                    </div>
+                </div>
+            </div>
+
+            <div class="resume-section">
+                <h3>Skills</h3>
+                <div class="skills">
+                    <span class="skill">JavaScript</span>
+                    <span class="skill">Python</span>
+                    <span class="skill">React</span>
+                    <span class="skill">Node.js</span>
+                    <span class="skill">SQL</span>
+                    <span class="skill">AWS</span>
+                    <span class="skill">Git</span>
+                    <span class="skill">Docker</span>
+                    <span class="skill">Machine Learning</span>
+                    <span class="skill">Data Analysis</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Publications Section -->
+        <div class="section">
+            <h2>Publications</h2>
+            <div class="publication">
+                <div class="publication-title">Advances in Machine Learning for Web Development</div>
+                <div class="publication-authors">Your Name, Co-Author Name</div>
+                <div class="journal">Journal of Computer Science, 2023</div>
+                <div class="description">
+                    This paper explores the integration of machine learning algorithms in modern web development frameworks.
+                    <a href="#" class="publication-link">Read Paper</a>
+                </div>
+            </div>
+            
+            <div class="publication">
+                <div class="publication-title">Scalable Architecture Patterns for Cloud Applications</div>
+                <div class="publication-authors">Your Name, Another Author</div>
+                <div class="journal">Conference Proceedings - Tech Summit 2022</div>
+                <div class="description">
+                    An analysis of architectural patterns that enable scalable cloud-native applications.
+                    <a href="#" class="publication-link">Read Paper</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <div class="section">
+            <h2>Featured Projects</h2>
+            <div class="job">
+                <div class="job-title">Open Source Project Name</div>
+                <div class="company">GitHub Repository</div>
+                <div class="description">
+                    Description of your notable project, technologies used, and impact. Include links to live demos and source code.
+                    <a href="#" class="publication-link">View on GitHub</a>
+                </div>
+            </div>
+            
+            <div class="job">
+                <div class="job-title">Another Cool Project</div>
+                <div class="company">Personal Project</div>
+                <div class="description">
+                    Another project description highlighting your skills and achievements.
+                    <a href="#" class="publication-link">Live Demo</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="section">
+            <h2>Contact Me</h2>
+            <p>Feel free to reach out if you'd like to collaborate or discuss opportunities!</p>
+            <form class="contact-form" action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Form submission handler
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I\'ll get back to you soon.');
+            this.reset();
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
